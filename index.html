@@ -1236,6 +1236,12 @@ html body dialog#case#case .reel.mm .pin li::before{content:counter(nu) " of 4"}
 /* case header over the black hero: solid, so scrolled text does not show through */
 html body dialog#case#case>header.onhero{background:#000!important}
 html body dialog#case#case>header{z-index:30}
+/* mobile home hero: bigger type, first fold = the phone screen */
+@media(max-width:700px){
+html body div.first{min-height:100vh;min-height:100dvh}
+html body div.first header.hero h1{font-size:min(10.4vw,9svh)}
+html body div.first header.hero h1>span>small{font-size:16px!important}
+}
 </style>
 </head>
 <body>
