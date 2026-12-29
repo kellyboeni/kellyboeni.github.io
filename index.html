@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Kelly Boeni, Product Designer</title>
+<meta name="description" content="Product Designer at Itaú. Product design, apps, sites and illustrations.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kellyboeni.github.io/">
+<meta property="og:title" content="Kelly Boeni, Product Designer">
+<meta property="og:description" content="Product Designer at Itaú. Product design, apps, sites and illustrations.">
+<meta property="og:image" content="https://kellyboeni.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kellyboeni.github.io/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="img/9508b7715b.png">
 <link rel="apple-touch-icon" href="img/049b4f285b.png">
 
@@ -1402,6 +1408,12 @@ html body main .panel .strip .pc.c0 .face .stripe i:last-child{border-radius:0 1
 .mbr{display:none}
 @media(max-width:600px){.mbr{display:inline}
 html body div.first header.hero h1{font-size:min(12.2vw,8.6svh)!important}}
+html body dialog#omikuji#omikuji{background:#fff;color:#111;border:1px solid #d9dde3}
+html body dialog#omikuji#omikuji p{color:#44444a;opacity:1}
+html body dialog#omikuji#omikuji::backdrop{background:rgba(8,8,10,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:900px),(pointer:coarse){html,body{overflow-x:clip!important;overscroll-behavior-x:none}
+html,body,dialog#case{touch-action:pan-y pinch-zoom}
+dialog#case#case{overflow-x:hidden;overscroll-behavior:contain}}
 </style>
 </head>
 <body>
@@ -1462,7 +1474,7 @@ return p.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transf
 Promise.allSettled(all).then(()=>l.remove())};
 const reset=()=>{o.querySelectorAll('.party').forEach(e=>e.remove());clearTimeout(t);ball.classList.remove('shake');eight.hidden=false;win.hidden=true};
 ball.onclick=()=>{reset();ball.classList.add('shake');t=setTimeout(()=>{let i;const good=Math.random()<.9;do{i=(good?0:4)+(Math.random()*4|0)}while(i===last);last=i;ball.classList.remove('shake');eight.hidden=true;win.firstElementChild.textContent=says[i];win.hidden=false;if(i<4)party()},1100)};
-document.getElementById('luck').onclick=()=>{reset();o.classList.toggle('dark',!document.querySelector('nav').classList.contains('solid'));o.showModal()};
+document.getElementById('luck').onclick=()=>{reset();o.classList.remove('dark');o.showModal()};
 document.getElementById('bye').onclick=()=>o.close();o.onclose=reset}
 const clock=(()=>{const el=document.getElementById('clock'),cities={en:['NYC','America/New_York'],es:['MAD','Europe/Madrid'],it:['MIL','Europe/Rome'],'pt-BR':['SP','America/Sao_Paulo'],'zh-CN':['HK','Asia/Hong_Kong'],de:['BER','Europe/Berlin']};
 let code='en';const tick=()=>{const [city,zone]=cities[code];const d=new Date(),f=o=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,...o}).format(d);el.textContent=city+', '+f({weekday:'short',day:'numeric',month:'short'}).replace(',','')+', '+f({hour:'2-digit',minute:'2-digit'})};
