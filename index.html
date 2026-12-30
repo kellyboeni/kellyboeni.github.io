@@ -1414,6 +1414,14 @@ html body dialog#omikuji#omikuji::backdrop{background:rgba(8,8,10,.74);-webkit-b
 @media(max-width:900px),(pointer:coarse){html,body{overflow-x:clip!important;overscroll-behavior-x:none}
 html,body,dialog#case{touch-action:pan-y pinch-zoom}
 dialog#case#case{overflow-x:hidden;overscroll-behavior:contain}}
+/* mobile: the second fold always fits what is visible, text right under the panel */
+@media(max-width:899px){
+html body dialog#case#case#case .reel .pin{--ah:var(--app-h,100svh);--st:clamp(180px,min(calc(var(--ah) - var(--hh,46px) - 270px),calc(var(--ah) * .5)),460px);height:calc(var(--ah) - var(--hh,46px))!important;grid-template-rows:var(--st) minmax(0,1fr)!important;row-gap:22px!important;padding:0 14px!important;align-items:start!important}
+html body dialog#case#case#case .reel .pin::before{top:0!important;height:var(--st)!important}
+html body dialog#case#case#case .reel .pin .phone{grid-row:1!important;align-self:start!important;height:calc(var(--st) - 24px)!important;max-height:none!important;margin-top:12px!important}
+html body dialog#case#case#case .reel .pin .win{top:calc(var(--st) / 2)!important}
+html body dialog#case#case#case .reel .pin ol{grid-row:2!important;align-self:start!important}
+}
 </style>
 </head>
 <body>
@@ -1922,5 +1930,7 @@ const add=()=>{const f=d.querySelector('article figure.xcalc');if(!f||f.querySel
 f.querySelector('.cbg').innerHTML='<div class="cwin" role="img" aria-label="The Black-Scholes calculator: choosing an option, reading the premium, then solving for implied volatility">'+Object.keys(I).map(k=>'<img data-s="'+k+'"'+(k==='a'?' class="on"':'')+' src="'+I[k]+'" width="900" height="1263" alt="">').join('')+'<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 10.5-7.2 1.2L9 20.5z" fill="#c9c5f8" stroke="#121212" stroke-width="1.6" stroke-linejoin="round"/></svg></div>';f.querySelectorAll('.cwin img').forEach(m=>m.decode&&m.decode().catch(()=>{}));run(f)};
 new MutationObserver(add).observe(d,{childList:true,subtree:true});add()})();
 </script>
+<script>/* visible height, for browsers whose bars cover part of the screen */
+(()=>{const set=()=>document.documentElement.style.setProperty('--app-h',innerHeight+'px');set();addEventListener('resize',set);addEventListener('orientationchange',()=>setTimeout(set,300))})()</script>
 </body>
 </html>
