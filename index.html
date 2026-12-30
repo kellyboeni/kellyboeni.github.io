@@ -1422,6 +1422,14 @@ html body dialog#case#case#case .reel .pin .phone{grid-row:1!important;align-sel
 html body dialog#case#case#case .reel .pin .win{top:calc(var(--st) / 2)!important}
 html body dialog#case#case#case .reel .pin ol{grid-row:2!important;align-self:start!important}
 }
+html body dialog#omikuji#omikuji#omikuji{background:#c9c5f8;color:#121212;border:0}
+html body dialog#omikuji#omikuji#omikuji p{color:#121212}
+html body dialog#omikuji#omikuji#omikuji .acts button{background:#fff;color:#121212}
+html body dialog#omikuji#omikuji#omikuji #ball::before{border-color:#121212;background:linear-gradient(#121212,#121212) 0 0,linear-gradient(#121212,#121212) 100% 0,linear-gradient(#121212,#121212) 0 100%,linear-gradient(#121212,#121212) 100% 100%;background-size:8px 8px;background-repeat:no-repeat}
+html body dialog#omikuji#omikuji#omikuji #ball::after{background:#121212;color:#fff}
+html body dialog#omikuji#omikuji#omikuji #ball::before{border-color:#121212!important;outline:0!important;box-shadow:none!important}
+html body dialog#omikuji#omikuji#omikuji #ball:not(:focus-visible){outline:0!important}
+html body dialog#omikuji#omikuji#omikuji #ball:focus-visible{outline:3px solid #121212!important;outline-offset:16px}
 </style>
 </head>
 <body>
@@ -1633,6 +1641,7 @@ const sp=out(c(q/.3));st.querySelectorAll('figure').forEach((f,i)=>{const v=out(
 f.style.transform=`translate(${((1-sp)*(1-i)*f.offsetWidth*.55).toFixed(1)}px,${((1-v)*160+sp*Math.abs(i-1)*14).toFixed(1)}px) rotate(${((i-1)*(2+3*sp)).toFixed(2)}deg) scale(${(i===1?1+.02*sp:.92).toFixed(3)})`});
 st.querySelectorAll('.pb li').forEach((l,i)=>l.classList.toggle('on',q>=.25+i*.18))};
 const navs=()=>[...document.querySelectorAll('nav>button.go,nav>button.jump')];
+const SLUGS=['menu','market-monitor','options'],caseURL=i=>/(\.github\.io|^localhost)$/.test(location.hostname)&&SLUGS[i]?'/'+SLUGS[i]:'';
 {const ck=document.getElementById('clock');if(ck)new MutationObserver(()=>{const e=document.querySelector('dialog#case .clk');if(e)e.textContent=ck.textContent}).observe(ck,{childList:true,characterData:true,subtree:true})}
 const sheet=document.createElement('dialog');sheet.id='case';document.body.append(sheet);
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.32,.72,0,1)';
@@ -1650,7 +1659,7 @@ const tb=ar.querySelector(':scope>.times');if(tb){h.querySelector('.meta').after
 const f=document.querySelector(`main .pc.c${m} .face`);if(f){const art=document.createElement('div');art.className=`pc c${m} hart`;art.setAttribute('aria-hidden','true');const g=f.cloneNode(true);g.removeAttribute('style');g.querySelectorAll('h3,small').forEach(e=>e.remove());art.append(g);h.prepend(art)}ar.before(h);queueMicrotask(()=>lines(h.querySelector('h2'),true));const rl=m===0?reel():null;if(rl){ar.before(rl);ar.querySelectorAll('.xstripe').forEach(stripeToggle);ar.querySelectorAll('.xflow').forEach(accountFlow);ar.querySelectorAll('.xba').forEach(beforeAfter);ar.querySelectorAll('.xloop').forEach(menuLoop);const td=ar.querySelector(':scope>.cols.tldr');if(td){const short=['Brand colors couldn’t scale to five apps or dark mode.','End-to-end design, with PMs, design leads and tech.','One configurable menu: familiar list, stripe as accent.','Phase 1 shipped to BTG Trader in 2026.'];td.querySelectorAll('p').forEach((x,n)=>{x.innerHTML=`<span class="lg">${x.innerHTML}</span><span class="sm">${short[n]}</span>`});h.append(td)}}if(m===1){const td=ar.querySelector(':scope>.cols.tldr');if(td){td.classList.add('flat');const short=['One order book per asset, no market overview.','End-to-end design, on research by the UX team.','One widget to watch and open orders.','First month: 111,750 visits, +31.7% engagement and +28% active users.'];td.querySelectorAll('p').forEach((x,n)=>{x.innerHTML=`<span class="lg">${x.innerHTML}</span><span class="sm">${short[n]}</span>`});h.append(td)}}
 if(m===2){const td=ar.querySelector(':scope>.cols.tldr');if(td){td.classList.add('flat');const short=['Room for clarity and complex operations.','End-to-end product design.','Release in phases and check with data.','2nd most accessed page. Engagement OKR met.'];td.querySelectorAll('p').forEach((x,n)=>{x.innerHTML=`<span class="lg">${x.innerHTML}</span><span class="sm">${short[n]}</span>`});h.append(td);window.opsReel(ar)}}
 sheet.onscroll=()=>{const H=hd.offsetHeight;if(H)sheet.style.setProperty('--hh',H+'px');hd.classList.toggle('onhero',sheet.scrollTop<h.offsetHeight-8);if(rl&&H)glide(sheet,rl,sheet.getBoundingClientRect().top+H);if(H)apps(sheet,sheet.getBoundingClientRect().top+H);if(rl&&H)roll(rl,sheet.getBoundingClientRect().top+H,sheet.getBoundingClientRect().bottom)};sheet.onscroll()}
-sheet.querySelector('.next').onclick=()=>{render(nx);sheet.scrollTop=0;sheet.onscroll?.();sheet.focus({preventScroll:true});if(!calm())sheet.querySelectorAll('article,.chero').forEach(e=>e.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:600,easing:E}))}};
+sheet.querySelector('.next').onclick=()=>{if(pushed&&work&&caseURL(nx))history.replaceState({kcase:1},'',caseURL(nx));render(nx);sheet.scrollTop=0;sheet.onscroll?.();sheet.focus({preventScroll:true});if(!calm())sheet.querySelectorAll('article,.chero').forEach(e=>e.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:600,easing:E}))}};
 let pushed=false;render(n);
 sheet.showModal();sheet.tabIndex=-1;sheet.focus({preventScroll:true});sheet.scrollTop=0;sheet.onscroll?.();
 const face=card.querySelector('.face'),art=sheet.querySelector('article'),x2=sheet.querySelector('header'),hr=sheet.querySelector('.chero');
@@ -1661,7 +1670,7 @@ const shut=()=>{if(busy)return;busy=true;const done=()=>{sheet.close();face.styl
 if(calm())return done();sheet.scrollTo({top:0});[art,x2,hr].filter(e=>e&&e.isConnected).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}));
 sheet.animate([full,from()],{duration:520,easing:E,fill:'forwards'}).finished.then(done)};
 // voltar: botao, Esc e o voltar do navegador
-try{history.pushState({kcase:1},'');pushed=true}catch(e){}
+try{const u=work&&caseURL(n);history.pushState({kcase:1},'',u||location.href);pushed=true}catch(e){}
 const pop=()=>{removeEventListener('popstate',pop);pushed=false;shut()};addEventListener('popstate',pop);
 back=()=>{if(pushed)history.back();else{removeEventListener('popstate',pop);shut()}};
 sheet.oncancel=e=>{e.preventDefault();back()};
@@ -1932,5 +1941,9 @@ new MutationObserver(add).observe(d,{childList:true,subtree:true});add()})();
 </script>
 <script>/* visible height, for browsers whose bars cover part of the screen */
 (()=>{const set=()=>document.documentElement.style.setProperty('--app-h',innerHeight+'px');set();addEventListener('resize',set);addEventListener('orientationchange',()=>setTimeout(set,300))})()</script>
+<script>/* a direct link such as /menu opens that case over the home page */
+addEventListener('load',()=>{const k=['menu','market-monitor','options'].indexOf(location.pathname.replace(/^\/|\.html$|\/$/g,''));
+if(k<0||!/(\.github\.io|^localhost)$/.test(location.hostname))return;history.replaceState(null,'','/');
+const face=document.querySelectorAll('main .face')[k];if(face){face.scrollIntoView({block:'center'});face.click()}})</script>
 </body>
 </html>
